@@ -43,7 +43,7 @@ export class MenuConsola {
 
     while (!salir) {
       console.log('\n====================================');
-      console.log('   GESTOR DE TAREAS - TP FINAL');
+      console.log('   GESTOR DE TAREAS - ToDo LIST');
       console.log('====================================');
       console.log('[1] Ver mis tareas');
       console.log('[2] Buscar una tarea');
@@ -68,7 +68,7 @@ export class MenuConsola {
           break;
         case '0':
           salir = true;
-          console.log('¡Hasta luego!');
+          console.log('Saliendo del Programa...');
           break;
         default:
           console.log('⚠️ Opción inválida. Ingresá un número del menú.');
