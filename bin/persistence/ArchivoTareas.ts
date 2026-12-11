@@ -2,9 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { DatosTareaDTO, Tarea } from '../models/Tarea';
 
-/**
- * Clase encargada exclusivamente de persistir y recuperar tareas en formato JSON.
- */
+
 export class ArchivoTareas {
   private readonly rutaArchivo: string;
 
@@ -12,9 +10,7 @@ export class ArchivoTareas {
     this.rutaArchivo = path.resolve(process.cwd(), nombreArchivo);
   }
 
-  /**
-   * Lee el archivo JSON y reconstruye las instancias de Tarea.
-   */
+
   public cargar(): Tarea[] {
     try {
       if (!fs.existsSync(this.rutaArchivo)) {
@@ -29,9 +25,6 @@ export class ArchivoTareas {
     }
   }
 
-  /**
-   * Guarda el listado completo de tareas en el disco.
-   */
   public guardar(tareas: readonly Tarea[]): void {
     const datosSerializados = tareas.map((t) => t.toJSON());
     fs.writeFileSync(this.rutaArchivo, JSON.stringify(datosSerializados, null, 2), 'utf-8');

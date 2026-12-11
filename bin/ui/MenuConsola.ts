@@ -33,7 +33,7 @@ export class MenuConsola {
     this.tareas = this.repositorio.cargar();
   }
 
-  /** Helper estructurado para leer texto de forma asíncrona sin callbacks anidados. */
+
   private preguntar(texto: string): Promise<string> {
     return new Promise((resolve) => this.rl.question(texto, resolve));
   }
@@ -71,7 +71,7 @@ export class MenuConsola {
           console.log('¡Hasta luego!');
           break;
         default:
-          console.log('⚠️ Opción inválida. Ingresá un número del menú.');
+          console.log('Opción inválida. Ingresá un número del menú.');
       }
     }
     this.rl.close();
@@ -94,7 +94,7 @@ export class MenuConsola {
     else if (op === '3') filtradas = pipe(obtenerActivas, filtrarPorEstado('En Curso'))(this.tareas);
     else if (op === '4') filtradas = pipe(obtenerActivas, filtrarPorEstado('Terminada'))(this.tareas);
     else {
-      console.log('⚠️ Opción inválida.');
+      console.log(' Opción inválida.');
       return;
     }
 
@@ -121,7 +121,7 @@ export class MenuConsola {
 
   private async mostrarListadoYSeleccionar(lista: Tarea[]): Promise<void> {
     if (lista.length === 0) {
-      console.log('\n📭 No hay tareas para mostrar.');
+      console.log('\n No hay tareas para mostrar.');
       return;
     }
 
@@ -162,10 +162,10 @@ export class MenuConsola {
     } else if (op === 'X') {
       tarea.eliminarLogicamente();
       this.repositorio.guardar(this.tareas);
-      console.log('🗑️ Tarea eliminada lógicamente.');
+      console.log('Tarea eliminada lógicamente.');
     } else if (op === 'R') {
       const relacionadas = inferirRelacionadas(tarea)(this.tareas);
-      console.log(`\n🔗 Tareas relacionadas a "${tarea.titulo}":`);
+      console.log(`\n Tareas relacionadas a "${tarea.titulo}":`);
       await this.mostrarListadoYSeleccionar(relacionadas);
     }
   }
@@ -198,7 +198,7 @@ export class MenuConsola {
     });
 
     this.repositorio.guardar(this.tareas);
-    console.log('✅ Tarea actualizada y guardada.');
+    console.log('Tarea actualizada y guardada.');
   }
 
   private async menuBuscarTarea(): Promise<void> {
@@ -226,18 +226,17 @@ export class MenuConsola {
         vencimiento: venc.trim() && !Number.isNaN(Date.parse(venc)) ? new Date(venc).toISOString() : null,
       });
 
-      // Inmutabilidad en la actualización del estado de la lista
       this.tareas = [...this.tareas, nueva];
       this.repositorio.guardar(this.tareas);
-      console.log(`✅ Tarea "${nueva.titulo}" creada con ID ${nueva.id}.`);
+      console.log(`Tarea "${nueva.titulo}" creada con ID ${nueva.id}.`);
     } catch (error) {
-      console.log(`⚠️ Error: ${(error as Error).message}`);
+      console.log(`Error: ${(error as Error).message}`);
     }
   }
 
   private async menuEstadisticasYConsultas(): Promise<void> {
     const stats = calcularEstadisticas(this.tareas);
-    console.log('\n📊 --- ESTADÍSTICAS GENERALES ---');
+    console.log('\n --- ESTADÍSTICAS GENERALES ---');
     console.log(`Total de tareas activas: ${stats.total}`);
     console.log('Por Estado:', stats.porEstado);
     console.log('Por Dificultad:', stats.porDificultad);
@@ -245,10 +244,10 @@ export class MenuConsola {
     const alta = inferirPrioridadAlta(this.tareas);
     const vencidas = inferirVencidas(new Date())(this.tareas);
 
-    console.log(`\n🔥 Tareas de Prioridad Alta (${alta.length}):`);
+    console.log(`\nTareas de Prioridad Alta (${alta.length}):`);
     alta.forEach((t) => console.log(`  - [${t.id}] ${t.titulo}`));
 
-    console.log(`\n⏰ Tareas Vencidas (${vencidas.length}):`);
+    console.log(`\nTareas Vencidas (${vencidas.length}):`);
     vencidas.forEach((t) => console.log(`  - [${t.id}] ${t.titulo} (Venció: ${t.vencimiento?.toLocaleDateString()})`));
   }
 }

@@ -1,24 +1,18 @@
 import { DificultadTarea, EstadoTarea, Tarea } from '../models/Tarea';
 
-// ==========================================
-// 1. FILTROS PUROS (Funciones de Orden Superior)
-// ==========================================
 
-/** Devuelve solo las tareas que no fueron eliminadas lógicamente. */
+
 export const obtenerActivas = (tareas: readonly Tarea[]): Tarea[] =>
   tareas.filter((t) => !t.eliminada);
 
-/** Filtra tareas por estado. */
+
 export const filtrarPorEstado = (estado: EstadoTarea) => (tareas: readonly Tarea[]): Tarea[] =>
   tareas.filter((t) => t.estado === estado);
 
-/** Busca tareas cuyo título contenga la clave (insensible a mayúsculas). */
+
 export const buscarPorTitulo = (clave: string) => (tareas: readonly Tarea[]): Tarea[] =>
   tareas.filter((t) => t.titulo.toLowerCase().includes(clave.toLowerCase().trim()));
 
-// ==========================================
-// 2. ESTADÍSTICAS (Punto ⭐ usando reduce)
-// ==========================================
 
 export interface EstadisticasTareas {
   total: number;
@@ -26,9 +20,7 @@ export interface EstadisticasTareas {
   porDificultad: Record<DificultadTarea, { cantidad: number; porcentaje: number }>;
 }
 
-/**
- * Función pura que calcula estadísticas completas usando reduce (sin bucles for).
- */
+
 export const calcularEstadisticas = (tareas: readonly Tarea[]): EstadisticasTareas => {
   const activas = obtenerActivas(tareas);
   const total = activas.length;
@@ -62,21 +54,13 @@ export const calcularEstadisticas = (tareas: readonly Tarea[]): EstadisticasTare
   };
 };
 
-// ==========================================
-// 3. INFERENCIAS / CONSULTAS DECLARATIVAS (Punto ⭐)
-// ==========================================
 
-/**
- * Inferencia 1: Tareas de prioridad alta (Regla: Dificultad Difícil y no terminada/cancelada).
- */
 export const inferirPrioridadAlta = (tareas: readonly Tarea[]): Tarea[] =>
   obtenerActivas(tareas).filter(
     (t) => t.dificultad === 'Dificil' && t.estado !== 'Terminada' && t.estado !== 'Cancelada'
   );
 
-/**
- * Inferencia 2: Tareas vencidas (Regla: Tiene vencimiento anterior a la fecha referencia y no está terminada).
- */
+
 export const inferirVencidas = (fechaReferencia: Date) => (tareas: readonly Tarea[]): Tarea[] =>
   obtenerActivas(tareas).filter(
     (t) =>
@@ -85,10 +69,7 @@ export const inferirVencidas = (fechaReferencia: Date) => (tareas: readonly Tare
       t.estado !== 'Terminada'
   );
 
-/**
- * Inferencia 3: Tareas relacionadas a una tarea dada.
- * Regla: Misma dificultad o comparten alguna palabra clave significativa (>3 letras) en el título.
- */
+
 export const inferirRelacionadas = (tareaBase: Tarea) => (tareas: readonly Tarea[]): Tarea[] => {
   const palabrasBase = tareaBase.titulo
     .toLowerCase()
